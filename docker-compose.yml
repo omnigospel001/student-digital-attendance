@@ -1,0 +1,25 @@
+services:
+  mysql:
+    container_name: ms_my_sql
+    image: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: your_password
+      MYSQL_USER: root
+    volumes:
+      - mysql:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      student-digital-attendance-net:
+    restart: unless-stopped
+
+
+networks:
+  student-digital-attendance-net:
+    driver: bridge
+
+volumes:
+  mysql:
+
+
+

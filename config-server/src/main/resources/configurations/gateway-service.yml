@@ -1,0 +1,23 @@
+server:
+  port: 8222
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lowerCaseServiceId: true
+      routes:
+        - id: student-service
+          uri: lb://student-service
+          predicates:
+            - Path=/signup/**
+        - id: course-service
+          uri: lb:http://course-service
+          predicates:
+            - Path=/course/**
+        - id: attendance-service
+          uri: lb:http://attendance-service
+          predicates:
+            - Path=/attendance/**
+
